@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_DIR="/home/youmikou/git/twtxt/docs"
+FILE_NAME="${TWTXT_FILE_NAME:-twtxt.txt}"
+TARGET="$REPO_DIR/$FILE_NAME"
+
+MENTION=
+case "${1-}" in
+  -h|--help)
+    printf '%s\n' '使い方: tw [本文...]' '        tw -r|--reply 相手のalias [本文...]' '相手リスト: ~/.config/tw/peers.tsv'
+    exit 0
+    ;;
+  -r|--reply)
+    if [ -z "${2-}" ] || [ "${2-}" = "--" ]; then
+      printf '%s\n' '返信先のaliasを指定してください。使い方は tw --help を参照してください。' >&2
+      exit 1
+    fi
+    PEERS_FILE="$HOME/.config/tw/peers.tsv"
+    if [ ! -r "$PEERS_FILE" ]; then
+      printf '相手リストを読めません: %s\n' "$PEERS_FILE" >&2
+      exit 1
+    fi
+    if MENTION="$(PEER_ALIAS="$2" awk '
+      { sub(/\r$/, "") }
+      /^[[:space:]]*#/ { next }
+      NF == 3 && ("x" $1) == ("x" ENVIRON["PEER_ALIAS"]) {
+        mention = sprintf("@<%s %s>", $2, $3)
+        matches++
+      }
+      END {
+        if (matches > 1) exit 2
+        if (matches == 0) exit 1
+        print mention
+      }
+    ' "$PEERS_FILE")"; then
+      shift 2
+    else
+      case "$?" in
+        2) printf '相手リストでaliasが重複しています: %s\n' "$2" >&2 ;;
+        *) printf '相手リストにaliasが見つかりません: %s\n' "$2" >&2 ;;
+      esac
+      exit 1
+    fi
+    ;;
+esac
+
+if [ "${1-}" = "--" ]; then
+  shift
+fi
+
+if [ "$#" -gt 0 ]; then
+  MSG="$*"
+else
+  read -r -p "> " MSG
+fi
+
+# 改行や余分な前後の空白を整理
+MSG="$(printf '%s' "$MSG" | tr -d '\r\n' | sed -e 's/^[[:space:]]*//' -e 's/[[:space:]]*$//')"
+if [ -z "$MSG" ]; then
+  echo "本文が空のため中止しました。" >&2
+  exit 1
+fi
+if [ -n "$MENTION" ]; then
+  MSG="$MENTION $MSG"
+fi
+
+TS="$(date +%Y-%m-%dT%H:%M:%S%:z)"
+
+cd "$REPO_DIR"
+git pull --rebase --autostash
+
+# 末尾が改行で終わっていなければ補ってから追記
+if [ -s "$TARGET" ] && [ "$(tail -c 1 "$TARGET" | od -An -tx1 | tr -d ' ')" != "0a" ]; then
+  printf '\n' >> "$TARGET"
+fi
+printf '%s\t%s\n' "$TS" "$MSG" >> "$TARGET"
+
+git add "$FILE_NAME"
+git commit -m "twtxt: ${TS}"
+git push
