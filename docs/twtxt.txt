@@ -1,6 +1,8 @@
 # nick = y_mikou
 # url = https://y-mikou.github.io/twtxt.txt
 # lang = ja
+# avatar = https://y-mikou.github.io/icon.jpg
+# link = https://monologuestation.com/
 # description = PN:みこう悠長　絵や文かいたりシンセサイザーをいじって遊んでいます。
 
 2026-12-26T14:25:00+09:00	twtxtをはじめました。
