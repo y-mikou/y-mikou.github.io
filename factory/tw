@@ -5,48 +5,69 @@ REPO_DIR="/home/youmikou/git/twtxt/docs"
 FILE_NAME="${TWTXT_FILE_NAME:-twtxt.txt}"
 TARGET="$REPO_DIR/$FILE_NAME"
 
-MENTION=
-case "${1-}" in
-  -h|--help)
-    printf '%s\n' '使い方: tw [本文...]' '        tw -r|--reply 相手のalias [本文...]' '相手リスト: ~/.config/tw/peers.tsv'
-    exit 0
-    ;;
-  -r|--reply)
-    if [ -z "${2-}" ] || [ "${2-}" = "--" ]; then
-      printf '%s\n' '返信先のaliasを指定してください。使い方は tw --help を参照してください。' >&2
-      exit 1
-    fi
-    PEERS_FILE="$HOME/.config/tw/peers.tsv"
-    if [ ! -r "$PEERS_FILE" ]; then
-      printf '相手リストを読めません: %s\n' "$PEERS_FILE" >&2
-      exit 1
-    fi
-    if MENTION="$(PEER_ALIAS="$2" awk '
-      { sub(/\r$/, "") }
-      /^[[:space:]]*#/ { next }
-      NF == 3 && ("x" $1) == ("x" ENVIRON["PEER_ALIAS"]) {
-        mention = sprintf("@<%s %s>", $2, $3)
-        matches++
-      }
-      END {
-        if (matches > 1) exit 2
-        if (matches == 0) exit 1
-        print mention
-      }
-    ' "$PEERS_FILE")"; then
+REPLY_ALIAS=
+SUBJECT=
+while [ "$#" -gt 0 ]; do
+  case "$1" in
+    -h|--help)
+      printf '%s\n' '使い方: tw [-r|--reply 相手のalias] [-H|--hash 投稿ハッシュ] [--] [本文...]' \
+        '相手リスト: ~/.config/tw/peers.tsv'
+      exit 0
+      ;;
+    -r|--reply)
+      if [ -z "${2-}" ] || [ "$2" = "--" ]; then
+        printf '%s\n' '返信先のaliasを指定してください。使い方は tw --help を参照してください。' >&2
+        exit 1
+      fi
+      REPLY_ALIAS="$2"
       shift 2
-    else
-      case "$?" in
-        2) printf '相手リストでaliasが重複しています: %s\n' "$2" >&2 ;;
-        *) printf '相手リストにaliasが見つかりません: %s\n' "$2" >&2 ;;
-      esac
-      exit 1
-    fi
-    ;;
-esac
+      ;;
+    -H|--hash)
+      HASH="${2-}"
+      HASH="${HASH#\#}"
+      if [[ ! "$HASH" =~ ^[a-zA-Z0-9]+$ ]]; then
+        printf '%s\n' '返信先の投稿ハッシュを英数字で指定してください。' >&2
+        exit 1
+      fi
+      SUBJECT="(#$HASH)"
+      shift 2
+      ;;
+    --)
+      shift
+      break
+      ;;
+    *)
+      break
+      ;;
+  esac
+done
 
-if [ "${1-}" = "--" ]; then
-  shift
+MENTION=
+if [ -n "$REPLY_ALIAS" ]; then
+  PEERS_FILE="$HOME/.config/tw/peers.tsv"
+  if [ ! -r "$PEERS_FILE" ]; then
+    printf '相手リストを読めません: %s\n' "$PEERS_FILE" >&2
+    exit 1
+  fi
+  MENTION="$(PEER_ALIAS="$REPLY_ALIAS" awk '
+    { sub(/\r$/, "") }
+    /^[[:space:]]*#/ { next }
+    NF == 3 && ("x" $1) == ("x" ENVIRON["PEER_ALIAS"]) {
+      mention = sprintf("@<%s %s>", $2, $3)
+      matches++
+    }
+    END {
+      if (matches > 1) exit 2
+      if (matches == 0) exit 1
+      print mention
+    }
+  ' "$PEERS_FILE")" || {
+    case "$?" in
+      2) printf '相手リストでaliasが重複しています: %s\n' "$REPLY_ALIAS" >&2 ;;
+      *) printf '相手リストにaliasが見つかりません: %s\n' "$REPLY_ALIAS" >&2 ;;
+    esac
+    exit 1
+  }
 fi
 
 if [ "$#" -gt 0 ]; then
@@ -63,6 +84,9 @@ if [ -z "$MSG" ]; then
 fi
 if [ -n "$MENTION" ]; then
   MSG="$MENTION $MSG"
+fi
+if [ -n "$SUBJECT" ]; then
+  MSG="$SUBJECT $MSG"
 fi
 
 TS="$(date +%Y-%m-%dT%H:%M:%S%:z)"
