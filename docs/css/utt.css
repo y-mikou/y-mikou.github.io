@@ -9,7 +9,7 @@ body { margin:0 auto; max-width:44rem; padding:0 5vw; background:var(--paper); c
 b, a { color:var(--accent); text-underline-offset:.24em }
 a:hover { text-decoration-thickness:2px }
 .profile { padding:3rem 0 1rem }
-img { border-radius:50%; object-fit:cover }
+.profile img { border-radius:50%; object-fit:cover }
 h1 { margin:0; font: bold clamp(1.8rem,6vw,2.6rem)/1.3 Georgia,serif }
 p { margin:0; white-space:pre-wrap }
 .profile p, footer, time { color:var(--muted) }
@@ -23,3 +23,5 @@ footer { margin:2rem 0 }
 .bar, nav { flex-wrap:wrap; row-gap:.85rem }
 nav { max-width:100%; line-height:1.5 }
 .utt-contact::after { content:" ↗" }
+.post-image { display:block; width:fit-content; max-width:100%; margin-top:.75rem }
+.post-image img { display:block; max-width:100%; height:auto; border-radius:.6rem }
