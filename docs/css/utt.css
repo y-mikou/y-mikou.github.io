@@ -20,6 +20,6 @@ article { display:grid; grid-template-columns:clamp(4rem,15vw,6rem) minmax(0,1fr
 time { font: .9rem/2 monospace }
 footer { margin:2rem 0 }
 
-.utt-contact { display:inline-block; margin-top:.5rem; padding:.45rem 1rem; border:1px solid currentColor; border-radius:2rem; font-size:.95rem; text-decoration:none }
+.bar, nav { flex-wrap:wrap; row-gap:.85rem }
+nav { max-width:100%; line-height:1.5 }
 .utt-contact::after { content:" ↗" }
-.utt-contact:hover, .utt-contact:focus-visible { background:var(--accent); color:var(--paper) }
