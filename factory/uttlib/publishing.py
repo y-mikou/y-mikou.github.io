@@ -10,6 +10,7 @@ from datetime import datetime
 from pathlib import Path
 
 REPO_DIR = Path(__file__).resolve().parents[2] / "docs"
+MAX_POST_LENGTH = 140
 
 
 def publish(words, peer=None, post_hash=None):
@@ -27,6 +28,10 @@ def publish(words, peer=None, post_hash=None):
         message = f"@<{peer.nick} {peer.url}> {message}"
     if post_hash is not None:
         message = f"(#{post_hash}) {message}"
+    if len(message) > MAX_POST_LENGTH:
+        raise ValueError(
+            f"警告: 投稿文が{len(message)}字で、上限の{MAX_POST_LENGTH}字を超えたため投稿を中断しました。"
+        )
 
     filename = os.environ.get("TWTXT_FILE_NAME") or "twtxt.txt"
     target = REPO_DIR / filename

@@ -36,6 +36,24 @@ class PublishingTests(unittest.TestCase):
             change.start()
             self.addCleanup(change.stop)
 
+    def test_post_at_limit(self):
+        publishing.publish(["あ" * 140])
+        self.assertIn("あ" * 140, self.git("show", "origin/main:docs/twtxt.txt"))
+
+    def test_over_limit_stops_before_git(self):
+        peer = peers.Peer("alice", "alice", "https://example.test/a")
+        with patch.object(publishing, "git") as git:
+            for body, reply, post_hash in [
+                ("あ" * 141, None, None),
+                ("a" * 140, peer, None),
+                ("a" * 140, None, "abc"),
+            ]:
+                with self.subTest(reply=reply, post_hash=post_hash):
+                    with self.assertRaisesRegex(ValueError, "警告.*140字"):
+                        publishing.publish([body], reply, post_hash)
+            git.assert_not_called()
+        self.assertEqual(self.feed.read_text(), "old")
+
     def test_other_staged_files_stay_local(self):
         (self.root / "draft").write_text("private")
         self.git("add", "draft")
