@@ -2,8 +2,9 @@
 # url = https://y-mikou.github.io/twtxt.txt
 # lang = ja
 # avatar = https://y-mikou.github.io/icon.jpg
+# link = https://y-mikou.github.io/
 # link = https://monologuestation.com/
-# description = PN:みこう悠長　絵や文かいたりシンセサイザーをいじって遊んでいます。
+# description = PN:みこう悠長　絵や文かいたりシンセサイザーをいじって遊んでいます。https://docs.google.com/forms/d/e/1FAIpQLSfovxr2TLHpiPO03fhoHNRs6EAzK-hIdEj-iKbWPfwMPE7tCQ/viewform からあなたのフィードを教えてください！
 
 2026-12-26T14:25:00+09:00	twtxtをはじめました。
 2026-12-26T18:35:07+09:00	簡単には行かないか
