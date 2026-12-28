@@ -5,7 +5,7 @@
 # link = https://y-mikou.github.io/
 # link = https://monologuestation.com/
 # description = PN:みこう悠長　絵や文かいたりシンセサイザーをいじって遊んでいます。
-# Cross-link_Application = https://docs.google.com/forms/d/e/1FAIpQLSfovxr2TLHpiPO03fhoHNRs6EAzK-hIdEj-iKbWPfwMPE7tCQ/viewform
+# mutual_follow_request = https://docs.google.com/forms/d/e/1FAIpQLSfovxr2TLHpiPO03fhoHNRs6EAzK-hIdEj-iKbWPfwMPE7tCQ/viewform
 
 2026-12-26T14:25:00+09:00	twtxtをはじめました。
 2026-12-26T18:35:07+09:00	簡単には行かないか
