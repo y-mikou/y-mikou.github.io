@@ -51,3 +51,4 @@
 2026-12-29T14:54:22+09:00	termuxからの画像投稿テスト ![](https://y-mikou.github.io/img/img_20261229145422_01.png)
 2026-12-29T15:01:16+09:00	サーバー上の投稿スクリプトを用いて、携帯電話からローカルの画像を添付して呟けるようになった。termuxはすごい。
 2026-12-29T15:18:17+09:00	年末オタク音楽パーティに来ています ![](https://y-mikou.github.io/img/img_20261229151817_01.png)
+2026-12-29T15:59:28+09:00	(#tkl63bzzerly) @<prologic https://twtxt.net/user/prologic/twtxt.txt> 程良くみんな聞いてなくて最高です
