@@ -2,8 +2,8 @@
 # url = https://y-mikou.github.io/twtxt.txt
 # lang = ja
 # avatar = https://y-mikou.github.io/icon.jpg
-# link = https://y-mikou.github.io/
 # link = https://monologuestation.com/
+# link = https://y-mikou.github.io/
 # description = PN:みこう悠長　絵や文かいたりシンセサイザーをいじって遊んでいます。
 # mutual_follow_request = https://docs.google.com/forms/d/e/1FAIpQLSfovxr2TLHpiPO03fhoHNRs6EAzK-hIdEj-iKbWPfwMPE7tCQ/viewform
 
