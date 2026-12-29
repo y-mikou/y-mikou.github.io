@@ -7,6 +7,13 @@
 # description = PN:みこう悠長　絵や文かいたりシンセサイザーをいじって遊んでいます。
 # mutual_follow_request = https://docs.google.com/forms/d/e/1FAIpQLSfovxr2TLHpiPO03fhoHNRs6EAzK-hIdEj-iKbWPfwMPE7tCQ/viewform
 
+# follow = prologic https://twtxt.net/user/prologic/twtxt.txt
+# follow = david https://daiwei.me/twtxt.txt
+# follow = shinyoukai https://twtxt.net/user/shinyoukai/twtxt.txt
+# follow = josemwarrior https://relay.org-social.org/bridge/twtxt.txt?feed=https%3A%2F%2Fjosemwarrior.github.io%2Fmicroblog%2Fsocial.org
+# follow = balloon-fu-sen https://tw.fus.f5.si/twtxt.txt
+# follow = zyak https://twtxt.z85b.xyz/twtxt.txt
+
 2026-12-26T14:25:00+09:00	twtxtをはじめました。
 2026-12-26T18:35:07+09:00	簡単には行かないか
 2026-12-26T18:36:05+09:00	よし。twttwtxtにgitの魂を売り飛ばせば簡単なことだった。
